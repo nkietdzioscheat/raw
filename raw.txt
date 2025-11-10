@@ -1,0 +1,126 @@
+--// ⚡ Dev Dac Thang Roblox Panel Pro UI
+if game.CoreGui:FindFirstChild("DacThang_UI") then game.CoreGui:FindFirstChild("ANHQUAN_UI"):Destroy() end
+
+--// 🧩 GUI Khởi tạo
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+ScreenGui.Name = "DacThang_UI"
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+--// 🌐 Nút mở Menu
+local ImageButton = Instance.new("ImageButton")
+local UICorner = Instance.new("UICorner")
+local UIStroke = Instance.new("UIStroke")
+local UIGradient = Instance.new("UIGradient")
+
+ImageButton.Parent = ScreenGui
+ImageButton.Size = UDim2.new(0, 50, 0, 50)
+ImageButton.Position = UDim2.new(0.05, 0, 0.18, 0)
+ImageButton.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+ImageButton.Image = "rbxassetid://83190276951914"
+ImageButton.Draggable = true
+ImageButton.Active = true
+
+UICorner.CornerRadius = UDim.new(1, 0)
+UICorner.Parent = ImageButton
+
+UIStroke.Thickness = 1.5
+UIStroke.Color = Color3.fromRGB(100, 60, 255)
+UIStroke.Parent = ImageButton
+
+UIGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(90, 0, 255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 0, 128))
+}
+UIGradient.Rotation = 45
+UIGradient.Parent = ImageButton
+
+-- Hiệu ứng nhấp chuột nhẹ
+local TweenService = game:GetService("TweenService")
+ImageButton.MouseEnter:Connect(function()
+    TweenService:Create(ImageButton, TweenInfo.new(0.2), {Size = UDim2.new(0, 55, 0, 55)}):Play()
+end)
+ImageButton.MouseLeave:Connect(function()
+    TweenService:Create(ImageButton, TweenInfo.new(0.2), {Size = UDim2.new(0, 50, 0, 50)}):Play()
+end)
+
+-- Khi bấm -> mở GUI chính
+ImageButton.MouseButton1Down:Connect(function()
+    game:GetService("VirtualInputManager"):SendKeyEvent(true, Enum.KeyCode.End, false, game)
+end)
+
+--// 🌌 Hiệu ứng Loading trước khi mở Menu
+local LoadingFrame = Instance.new("Frame", ScreenGui)
+LoadingFrame.Size = UDim2.new(0, 180, 0, 50)
+LoadingFrame.Position = UDim2.new(0.5, -90, 0.5, -25)
+LoadingFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 25)
+LoadingFrame.BorderSizePixel = 0
+LoadingFrame.Visible = true
+
+local Corner = Instance.new("UICorner", LoadingFrame)
+Corner.CornerRadius = UDim.new(0, 12)
+
+local TextLabel = Instance.new("TextLabel", LoadingFrame)
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.BackgroundTransparency = 1
+TextLabel.Text = "🌐 Loading ANHQUAN Panel..."
+TextLabel.TextColor3 = Color3.fromRGB(180, 180, 255)
+TextLabel.Font = Enum.Font.GothamSemibold
+TextLabel.TextScaled = true
+
+task.wait(2)
+LoadingFrame:Destroy()
+
+--// 🌈 Fluent UI
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+repeat task.wait() until game:IsLoaded()
+
+local Window = Fluent:CreateWindow({
+    Title = "🌀 Dev Dac Thang Roblox Panel",
+    SubTitle = "All-in-One Script Hub",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(480, 320),
+    Acrylic = true,
+    Theme = "Amethyst",
+    MinimizeKey = Enum.KeyCode.End
+})
+
+--// Tabs
+local Tabs = {
+    Main0 = Window:AddTab({ Title = "Thông tin Admin" }),
+    Main1 = Window:AddTab({ Title = "Script Blox Fruit" }),
+    Main2 = Window:AddTab({ Title = "Khác" }),
+}
+
+--// Tab 1: Info
+Tabs.Main0:AddParagraph({ Title = "👑 Admin:", Content = "ANHQUAN Roblox Dev Team" })
+Tabs.Main0:AddButton({
+    Title = "🌐 Discord",
+    Description = "Tham gia cộng đồng DacThang",
+    Callback = function() setclipboard("https://discord.gg/") end
+})
+Tabs.Main0:AddButton({
+    Title = "🎬 YouTube",
+    Description = "Dac Thang Roblox Official",
+    Callback = function() setclipboard("https://youtube.com/") end
+})
+
+--// Tab 2: Scripts
+Tabs.Main1:AddButton({
+    Title = "🔥 DatThg Hub",
+    Description = "Auto farm, boss, fruit, v.v",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/DatThg/refs/heads/main/DatThgV2"))()
+    end
+})
+Tabs.Main1:AddButton({
+    Title = "💎 BlueX Hub",
+    Description = "Hub đa chức năng cao cấp",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()
+    end
+})
+
+--// Tab 3: Extra
+Tabs.Main2:AddParagraph({ Title = "🛠️ Công cụ khác", Content = "Đang cập nhật thêm..." })
+
+print("[✅] Dev Dac Thang Roblox Panel Pro Loaded!")
